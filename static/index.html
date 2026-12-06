@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberForensic Triage: PC safety check &amp; security tools</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="stylesheet" href="/static/theme.css" />
+</head>
+<body>
+  <div class="bg-orbs"><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <div class="nav-in">
+      <div class="logo"><span class="logo-mark">🛡️</span><span>Cyber<span class="grad-text">Forensic</span> Triage</span></div>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="scan">🖥️ PC Scan</button>
+        <button class="tab-btn" data-tab="links">🔗 Link Checker</button>
+        <button class="tab-btn" data-tab="password">🔑 Password Checker</button>
+        <button class="tab-btn" data-tab="malware">🦠 Malware Scanner</button>
+      </nav>
+      <span class="pill" id="storePill" title="Where your results are saved"><span class="dot"></span><span id="storeText">Checking…</span></span>
+      <a class="pill" href="/admin">⚙️ Admin</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================ PC SCAN ============================ -->
+    <section class="view active" id="view-scan">
+      <div id="scanHero">
+        <div class="hero">
+          <h1>Is your PC <span class="grad-text">safe</span>? Find out in one click.</h1>
+          <p class="lead">We look at what is running on your computer, which "doors" (ports) are open, what starts by itself, who your PC is talking to on the internet, and what happened recently. Then we explain everything in simple words.</p>
+          <button class="btn big" id="scanBtn">🚀 Start Full Scan</button>
+          <p class="faint small gap">Takes about 20–30 seconds. Nothing is changed or deleted on your PC.</p>
+        </div>
+
+        <h2 class="gap2" style="text-align:center">What we check</h2>
+        <div class="grid g3 gap">
+          <div class="card lift feature"><span class="ico">🚪</span><h3>Open ports</h3><p>Ports are like doors on your PC. We list which ones are open and whether other devices can reach them.</p></div>
+          <div class="card lift feature"><span class="ico">⚡</span><h3>Startup programs</h3><p>Programs that start by themselves. Malware loves to hide here so it survives a restart.</p></div>
+          <div class="card lift feature"><span class="ico">🌐</span><h3>Internet connections</h3><p>Which programs are talking to which servers right now, and whether anything looks unusual.</p></div>
+          <div class="card lift feature"><span class="ico">🕘</span><h3>Activity timeline</h3><p>Websites visited, downloads and logins in time order, so you can see what happened and when.</p></div>
+          <div class="card lift feature"><span class="ico">🔌</span><h3>USB devices</h3><p>Pen drives and external disks that were plugged into this PC.</p></div>
+          <div class="card lift feature"><span class="ico">✍️</span><h3>Digital signatures</h3><p>We check whether programs are signed by a real company, a strong sign they are genuine.</p></div>
+        </div>
+
+        <div class="grid g2 gap2">
+          <div class="card">
+            <h3 style="margin-bottom:14px">How it works</h3>
+            <div class="steps grid" style="gap:14px">
+              <div class="step"><b class="n">1</b><div><b>Press "Start Full Scan"</b><div class="muted small">Run this as Administrator for the most complete result.</div></div></div>
+              <div class="step"><b class="n">2</b><div><b>We collect and score everything</b><div class="muted small">Each finding gets a risk level: Low, Medium or High.</div></div></div>
+              <div class="step"><b class="n">3</b><div><b>You get a plain-language report</b><div class="muted small">With reasons, advice and a PDF you can save.</div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:14px">How to read the colours</h3>
+            <div class="grid" style="gap:12px">
+              <div class="row"><span class="badge b-Low">Low</span><span class="muted">Looks normal. Nothing to do.</span></div>
+              <div class="row"><span class="badge b-Medium">Medium</span><span class="muted">Worth a quick look. Usually harmless.</span></div>
+              <div class="row"><span class="badge b-High">High</span><span class="muted">Needs attention now.</span></div>
+            </div>
+            <div class="notice gap">🔒 <div class="small">Your scan stays on this computer. Results are saved to your own history (and to your Supabase project if you connect one in the Admin page). No passwords are collected.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="scanProgress" class="hidden">
+        <div class="card scan-wrap">
+          <div class="radar"></div>
+          <div class="bar"><i id="progFill"></i></div>
+          <div class="scan-msg" id="scanMsg">Starting…</div>
+          <ul class="scan-list" id="scanList"></ul>
+        </div>
+      </div>
+
+      <div id="scanResults" class="hidden"></div>
+    </section>
+
+    <!-- ============================ LINK CHECKER ============================ -->
+    <section class="view" id="view-links">
+      <div class="tool-head">
+        <h1>🔗 Link Checker</h1>
+        <p>Got a strange link on WhatsApp, SMS or email? Paste it here. We reveal where a short link really goes (bit.ly, tinyurl…) and look for scam and phishing tricks. <b>We never open the page for you.</b></p>
+      </div>
+      <div class="card">
+        <div class="row">
+          <input class="grow" id="linkInput" type="text" placeholder="Paste a link, e.g. https://bit.ly/abc123" autocomplete="off" />
+          <button class="btn" id="linkBtn">Check link</button>
+        </div>
+        <label class="chk gap"><input type="checkbox" id="linkExpand" checked /> Follow redirects (reveals the real destination of short links)</label>
+        <div class="gap"><span class="faint small">Try an example:</span>
+          <span class="chip" data-example="http://paypal-secure-login.verify-account.xyz/signin">fake PayPal login</span>
+          <span class="chip" data-example="http://192.168.10.5:8080/update.exe">IP address + .exe</span>
+          <span class="chip" data-example="https://www.google.com/">google.com</span>
+        </div>
+      </div>
+      <div id="linkResult" class="gap"></div>
+    </section>
+
+    <!-- ============================ PASSWORD CHECKER ============================ -->
+    <section class="view" id="view-password">
+      <div class="tool-head">
+        <h1>🔑 Password Checker</h1>
+        <p>See how strong a password is and how long a hacker would need to crack it. We also check (safely) whether it has appeared in a known data leak. <b>Your password is never saved or logged.</b></p>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="pw-field"><input id="pwInput" type="password" placeholder="Type a password to test" autocomplete="off" spellcheck="false" />
+            <button class="btn ghost sm" id="pwShow" type="button">Show</button></div>
+          <div class="meter"><i id="pwMeter"></i></div>
+          <div class="row gap"><b id="pwLabel" style="font-size:20px">Start typing…</b><span class="muted" id="pwCrack"></span></div>
+          <label class="chk gap"><input type="checkbox" id="pwBreach" checked /> Also check data leaks (only the first 5 characters of a scrambled hash are sent)</label>
+          <div class="row gap">
+            <button class="btn" id="pwCheck">Check &amp; save result</button>
+            <button class="btn ghost" id="pwGen">🎲 Generate a strong one</button>
+            <button class="btn ghost" id="pwCopy">Copy</button>
+          </div>
+          <p class="faint small">Only the verdict (like "Weak, 8 characters") is saved to history, never the password.</p>
+        </div>
+        <div class="card" id="pwDetails"><h3>What we look at</h3>
+          <ul class="clean muted"><li>Length: longer is much stronger</li><li>Mix of letters, numbers and symbols</li><li>Common passwords and easy patterns (123456, qwerty, Password1!)</li><li>Known data leaks (Have I Been Pwned)</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ MALWARE SCANNER ============================ -->
+    <section class="view" id="view-malware">
+      <div class="tool-head">
+        <h1>🦠 Malware Scanner</h1>
+        <p>Drop a suspicious file (EXE, PDF, Word/Excel, script, ZIP…). We look inside it <b>without running it</b>: its fingerprint, hidden tricks, dangerous commands and fake file names. Max 25 MB.</p>
+      </div>
+      <div class="card">
+        <div class="drop" id="drop"><div class="big">📂</div><div style="font-weight:700;margin-top:6px">Drag &amp; drop a file here, or click to choose</div><div class="faint small">The file is analysed on this computer and never executed.</div></div>
+        <input type="file" id="fileInput" class="hidden" />
+        <div class="gap"><span class="chip" id="eicarBtn">Try a harmless test sample (EICAR)</span></div>
+        <div class="notice gap">ℹ️ <div class="small">This is a quick check using file-structure and behaviour clues. It does <b>not</b> replace Windows Security or a full antivirus. Add a free VirusTotal key in <code>.env</code> to also compare against 70+ antivirus engines.</div></div>
+      </div>
+      <div id="malwareResult" class="gap"></div>
+    </section>
+  </main>
+
+  <footer>CyberForensic Triage · results shown here are guidance, not a legal verdict · <a href="/admin">Admin dashboard</a></footer>
+  <div class="toast" id="toast"></div>
+  <script src="/static/common.js"></script>
+  <script src="/static/app.js"></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js", { scope: "/" });</script>
+</body>
+</html>

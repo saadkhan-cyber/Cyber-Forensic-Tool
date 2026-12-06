@@ -1,0 +1,1 @@
+# Add your own SHA-256 hashes here (one per line, optional "  # note"). Files matching are reported as known malware.

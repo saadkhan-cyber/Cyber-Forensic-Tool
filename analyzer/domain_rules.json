@@ -1,0 +1,15 @@
+{
+  "_comment": "Edit freely. Hosts match the domain itself or any subdomain. Heuristic list, not a verdict.",
+  "gambling": ["luck33.co", "rs777.cc", "pk68.vip"],
+  "ad_redirect_hosts": ["tmll7.com", "luugy.com", "inkvm.com", "hibt.com"],
+  "streaming_piracy": ["netmirror.gold"],
+  "url_patterns": [
+    {"regex": "afu\\.php\\?zoneid=", "category": "Ad-network redirect"},
+    {"regex": "[?&]clickid=", "category": "Ad-network redirect"}
+  ],
+  "weights": {
+    "Gambling site": 30,
+    "Ad-network redirect": 25,
+    "Pirated streaming site": 25
+  }
+}

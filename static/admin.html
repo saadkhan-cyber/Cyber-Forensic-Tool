@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin · CyberForensic Triage</title>
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="stylesheet" href="/static/theme.css" />
+</head>
+<body>
+  <div class="bg-orbs"><i></i><i></i><i></i></div>
+
+  <!-- LOGIN -->
+  <div id="loginView" class="hidden">
+    <div class="card login-card reveal">
+      <div class="logo" style="margin-bottom:6px"><span class="logo-mark">⚙️</span><span>Admin <span class="grad-text">Dashboard</span></span></div>
+      <p class="muted">Sign in to see every scan, link check, password check and file scan saved by this tool.</p>
+      <input id="loginPw" type="password" placeholder="Admin password" autocomplete="current-password" />
+      <button class="btn gap" id="loginBtn" style="width:100%">Sign in</button>
+      <p class="small faint gap" id="loginErr" style="color:var(--high)"></p>
+      <p class="small faint">Forgot it? Open <code>data/admin_password.txt</code> (or the <code>ADMIN_PASSWORD</code> line in <code>.env</code>). It is also printed when the server starts.</p>
+      <p class="small"><a href="/">← Back to the tool</a></p>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="appView" class="hidden">
+    <header class="nav"><div class="nav-in">
+      <div class="logo"><span class="logo-mark">⚙️</span><span>Admin <span class="grad-text">Dashboard</span></span></div>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="overview">📊 Overview</button>
+        <button class="tab-btn" data-tab="records">🗂️ Records</button>
+        <button class="tab-btn" data-tab="supabase">☁️ Supabase</button>
+        <button class="tab-btn" data-tab="audit">📜 Activity log</button>
+      </nav>
+      <span class="pill" id="sbPill"><span class="dot"></span><span id="sbPillText">…</span></span>
+      <a class="pill" href="/">← Tool</a>
+      <button class="btn ghost sm" id="logoutBtn">Log out</button>
+    </div></header>
+
+    <main>
+      <!-- Overview -->
+      <section class="view active" id="view-overview">
+        <div class="tool-head"><h1>Overview</h1><p>Everything people did with the tool, in one place.</p></div>
+        <div class="grid g4" id="statCards"></div>
+        <div class="grid g2 gap">
+          <div class="card"><h3>Records per type</h3><div id="kindBars"></div></div>
+          <div class="card"><h3>Risk levels</h3><div id="riskBars"></div></div>
+        </div>
+        <div class="card gap"><h3>Last 14 days</h3><div class="bars" id="dayBars"></div></div>
+        <div class="card gap"><div class="sec-head"><h3>Latest activity</h3><button class="btn ghost sm" id="goRecords">See all →</button></div><div id="latest"></div></div>
+      </section>
+
+      <!-- Records -->
+      <section class="view" id="view-records">
+        <div class="tool-head"><h1>Records</h1><p>Every saved result. Click a row to see the full details.</p></div>
+        <div class="card">
+          <div class="row">
+            <select id="fKind" style="width:190px"><option value="">All types</option><option value="forensic_scan">PC scans</option><option value="link_check">Link checks</option><option value="password_check">Password checks</option><option value="malware_scan">Malware scans</option></select>
+            <select id="fRisk" style="width:150px"><option value="">All risks</option><option>High</option><option>Medium</option><option>Low</option></select>
+            <input class="grow" id="fQ" type="search" placeholder="Search title or summary…" />
+            <button class="btn ghost sm" id="expCsv">⬇ CSV</button><button class="btn ghost sm" id="expJson">⬇ JSON</button>
+          </div>
+        </div>
+        <div class="gap" id="recTable"></div>
+        <div class="row gap" style="justify-content:space-between"><span class="muted small" id="recCount"></span><div class="row"><button class="btn ghost sm" id="prevPg">← Prev</button><button class="btn ghost sm" id="nextPg">Next →</button></div></div>
+      </section>
+
+      <!-- Supabase -->
+      <section class="view" id="view-supabase">
+        <div class="tool-head"><h1>Supabase connection</h1><p>Mirror every record to your own Supabase database. Records are always saved on this PC first, so nothing is lost if the internet is down. They sync automatically when you are connected.</p></div>
+        <div class="grid g2">
+          <div class="card">
+            <h3>Status</h3>
+            <div class="row gap"><span class="dot" id="sbDot"></span><b id="sbMsg">Checking…</b></div>
+            <p class="muted small" id="sbUnsynced"></p>
+            <div class="row gap"><button class="btn" id="sbSync">🔄 Sync now</button><button class="btn ghost" id="sbTest">Test connection</button></div>
+            <h3 class="gap2">Connect</h3>
+            <label class="muted small">Project URL</label><input id="sbUrl" type="text" placeholder="https://abcdxyz.supabase.co" />
+            <label class="muted small" style="display:block;margin-top:10px">Secret key (service_role / sb_secret_…)</label><input id="sbKey" type="password" placeholder="Paste the secret key" autocomplete="off" />
+            <button class="btn gap" id="sbSave">Save &amp; connect</button>
+            <p class="faint small">The key is stored only in the <code>.env</code> file on this PC and is never shown again. Never put it in a web page or share it.</p>
+          </div>
+          <div class="card">
+            <h3>Setup in 4 steps</h3>
+            <ol class="setup muted">
+              <li>Create a free project at <b>supabase.com</b>.</li>
+              <li>Open <b>SQL Editor</b>, paste the code below and press <b>Run</b>.</li>
+              <li>Open <b>Project Settings → API</b>. Copy the <b>Project URL</b> and the <b>secret</b> (service_role) key.</li>
+              <li>Paste them on the left and press <b>Save &amp; connect</b>.</li>
+            </ol>
+            <pre class="sql" id="sqlBox">Loading…</pre>
+            <button class="btn ghost sm gap" id="sqlCopy">Copy SQL</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audit -->
+      <section class="view" id="view-audit">
+        <div class="tool-head"><h1>Activity log</h1><p>Who called the tool's API (newest first). Useful to spot anything unexpected.</p></div>
+        <div class="card"><pre class="json" id="auditBox" style="max-height:560px">Loading…</pre></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/static/common.js"></script>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

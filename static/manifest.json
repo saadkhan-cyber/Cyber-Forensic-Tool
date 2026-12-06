@@ -1,0 +1,16 @@
+{
+  "name": "CyberForensic Triage",
+  "short_name": "CF Triage",
+  "description": "Windows forensic triage and evidence collection dashboard",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
