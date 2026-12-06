@@ -1,6 +1,5 @@
 /* Shared helpers (used by the main app and the admin dashboard). Everything is rendered with
    textContent, never innerHTML with data, so scanned content can't inject HTML/JS. */
-const TOKEN = "BZU-SEC-2026";
 const $ = (id) => document.getElementById(id);
 
 function el(tag, cls, text) {
@@ -15,7 +14,7 @@ let adminToken = sessionStorage.getItem("adminToken") || "";
 function setAdminToken(t) { adminToken = t || ""; t ? sessionStorage.setItem("adminToken", t) : sessionStorage.removeItem("adminToken"); }
 
 async function api(path, opts = {}) {
-  const headers = { "X-Forensic-Token": TOKEN, ...(opts.headers || {}) };
+  const headers = { ...(opts.headers || {}) };
   if (adminToken) headers["X-Admin-Token"] = adminToken;
   let body = opts.body;
   if (body && !opts.raw && typeof body === "object") { body = JSON.stringify(body); headers["Content-Type"] = "application/json"; }

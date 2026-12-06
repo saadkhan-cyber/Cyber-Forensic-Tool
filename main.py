@@ -26,8 +26,6 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(message)s",
 )
 
-EXPECTED_TOKEN = "BZU-SEC-2026"
-
 RL_WINDOW = 60
 RL_MAX = 10          # heavy endpoints (full scan, file scan)
 RL_MAX_LIGHT = 120   # everything else (link/password checks, admin pages)
@@ -95,11 +93,6 @@ async def token_and_rate_limit_middleware(request: Request, call_next):
     ip = request.client.host if request.client else "unknown"
 
     if request.url.path.startswith("/api/"):
-        token = request.headers.get("X-Forensic-Token", "")
-        if token != EXPECTED_TOKEN:
-            logging.warning(f"TOKEN_FAIL IP={ip} path={request.url.path}")
-            return JSONResponse(status_code=403, content={"detail": "Forbidden"})
-
         path = request.url.path
         heavy = path.startswith("/api/scan") or path == "/api/full-report" or path.endswith("malware-scan")
         if _rate_limited(ip, heavy):
