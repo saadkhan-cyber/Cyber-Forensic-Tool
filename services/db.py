@@ -2,6 +2,7 @@
 is saved here first; services.supabase_sync mirrors it to Supabase when configured."""
 import datetime
 import json
+import os
 import socket
 import sqlite3
 import threading
@@ -35,10 +36,17 @@ KINDS = ("forensic_scan", "link_check", "password_check", "malware_scan")
 
 
 def _db_path():
+    """Use writable ephemeral storage on Vercel and the normal data folder locally."""
     global _path
     if _path is None:
-        config.DATA_DIR.mkdir(exist_ok=True)
-        _path = Path(config.get("FORENSIC_DB") or (config.DATA_DIR / "forensic.db"))
+        if os.environ.get("VERCEL") == "1":
+            # Vercel's deployed application directory (/var/task) is read-only.
+            # /tmp is writable, but ephemeral; durable records must be mirrored to Supabase.
+            _path = Path("/tmp/forensic.db")
+        else:
+            config.DATA_DIR.mkdir(parents=True, exist_ok=True)
+            _path = Path(config.get("FORENSIC_DB") or (config.DATA_DIR / "forensic.db"))
+            _path.parent.mkdir(parents=True, exist_ok=True)
     return _path
 
 
