@@ -31,6 +31,7 @@
         <button class="tab-btn" data-tab="records">🗂️ Records</button>
         <button class="tab-btn" data-tab="supabase">☁️ Supabase</button>
         <button class="tab-btn" data-tab="audit">📜 Activity log</button>
+        <button class="tab-btn" data-tab="agent">🖥️ Windows Agent</button>
       </nav>
       <span class="pill" id="sbPill"><span class="dot"></span><span id="sbPillText">…</span></span>
       <a class="pill" href="/">← Tool</a>
@@ -91,6 +92,20 @@
             <pre class="sql" id="sqlBox">Loading…</pre>
             <button class="btn ghost sm gap" id="sqlCopy">Copy SQL</button>
           </div>
+        </div>
+      </section>
+
+      <!-- Windows Agent -->
+      <section class="view" id="view-agent">
+        <div class="tool-head"><h1>Windows Forensic Agent</h1><p>Download the local Windows collector and run it with Administrator privileges on the computer you are authorized to examine.</p></div>
+        <div class="card">
+          <h3>CyberForensicAgent v1.0.0</h3>
+          <p class="muted">Windows executable · 14.29 MB</p>
+          <p class="small muted">Download the agent from the official GitHub release. Only run it if you trust this project and understand the data it collects.</p>
+          <a class="btn gap" href="https://github.com/saadkhan-cyber/Cyber-Forensic-Tool/releases/download/v1.0.0/CyberForensicAgent.exe">⬇ Download Windows Agent (.exe)</a>
+          <p class="small faint gap">SHA-256: <code>417d555123cad5a043cfcb89c73eb497b70cdc5abfcc93745ca5fdb04ed54072</code></p>
+          <p class="small faint">After downloading, right-click the file and choose “Run as administrator”.</p>
+          <p class="small"><a href="https://github.com/saadkhan-cyber/Cyber-Forensic-Tool/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">View release notes</a></p>
         </div>
       </section>
 
