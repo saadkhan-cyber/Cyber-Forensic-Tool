@@ -1,5 +1,5 @@
 const KIND_LABEL = { forensic_scan: "🖥️ PC scan", link_check: "🔗 Link check", password_check: "🔑 Password check", malware_scan: "🦠 Malware scan" };
-const TABS = ["overview", "records", "supabase", "audit"];
+const TABS = ["overview", "records", "supabase", "audit", "agent"];
 let page = 0; const PAGE = 25;
 
 function showTab(n) {
