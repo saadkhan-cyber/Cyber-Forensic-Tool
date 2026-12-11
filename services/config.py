@@ -23,7 +23,13 @@ def get(name, default=""):
 
 
 def set_values(values):
-    """Write/replace KEY=VALUE lines in .env and update the running process."""
+    """Persist locally; on Vercel credentials must be configured as environment variables."""
+    if os.environ.get("VERCEL") == "1":
+        raise RuntimeError(
+            "Vercel cannot save settings to .env. Add SUPABASE_URL and "
+            "SUPABASE_SERVICE_KEY in Vercel Project Settings > Environment Variables, "
+            "then redeploy."
+        )
     lines = ENV_FILE.read_text(encoding="utf-8").splitlines() if ENV_FILE.exists() else []
     remaining = dict(values)
     out = []
