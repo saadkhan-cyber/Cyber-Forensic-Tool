@@ -195,7 +195,10 @@ async def sb_config(cfg: SupabaseCfg):
     key = cfg.key.strip()
     if len(key) < 20:
         raise HTTPException(400, "That key looks too short. Copy the full secret / service_role key.")
-    config.set_values({"SUPABASE_URL": url, "SUPABASE_SERVICE_KEY": key})
+    try:
+        config.set_values({"SUPABASE_URL": url, "SUPABASE_SERVICE_KEY": key})
+    except RuntimeError as e:
+        raise HTTPException(400, str(e))
     st = await run_in_threadpool(supabase_sync.status)
     if st["connected"] and st["table_ok"]:
         await run_in_threadpool(supabase_sync.sync_pending, 200)
